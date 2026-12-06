@@ -97,6 +97,14 @@ def stripe(d, cx, cy, length, width, angle_deg):
          fill=ORANGE_D)
 
 
+def heart(d, cx, cy, r, fill):
+    """A small heart: two circles over a downward triangle."""
+    ellipse(d, cx - r * 0.45, cy - r * 0.25, r * 0.55, r * 0.55, fill=fill)
+    ellipse(d, cx + r * 0.45, cy - r * 0.25, r * 0.55, r * 0.55, fill=fill)
+    poly(d, [(cx - r, cy - r * 0.05), (cx + r, cy - r * 0.05),
+             (cx, cy + r)], fill=fill)
+
+
 def build():
     img = Image.new("RGB", (s(W), s(H)))
     vgrad(img, (255, 238, 214), (255, 205, 168))
@@ -240,6 +248,10 @@ def build():
     ellipse(d, bx, by, 5, 16, fill=DARK)
     arc(d, (bx - 12, by - 34, bx, by - 12), 180, 300, fill=DARK, width=s(3))
     arc(d, (bx, by - 34, bx + 12, by - 12), 240, 360, fill=DARK, width=s(3))
+
+    # floating hearts near the kitten for warmth
+    heart(d, 676, 296, 17, (244, 120, 140, 235))
+    heart(d, 716, 246, 11, (244, 150, 165, 220))
 
     # small grass tufts at the base
     for gx, gy in [(300, 905), (720, 905), (250, 890), (780, 895)]:
